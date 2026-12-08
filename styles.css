@@ -555,3 +555,53 @@ html {
     font-weight: bold;
     display: block;
 }
+/* Activity 7 - Booking Form */
+
+.booking-section {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+#bookingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#bookingForm label {
+    font-weight: bold;
+}
+
+#bookingForm select,
+#bookingForm input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#bookingForm button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.summary-card {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #f0f4ff;
+    border: 1px solid #ccc;
+}
+
+.summary-card h2 {
+    text-align: center;
+}
+
+.summary-card h3 {
+    color: green;
+}

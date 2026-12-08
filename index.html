@@ -160,30 +160,31 @@
 
         <div class="booking-container">
 
-            <form class="booking-form">
+            <form class="booking-form" id="bookingForm">
 
                 <h3>Booking Details</h3>
 
                 <label for="match">Select Match:</label>
                 <select id="match" name="match" required>
                     <option value="">Choose Match</option>
-                    <option>RCB vs CSK</option>
-                    <option>MI vs KKR</option>
-                    <option>SRH vs RCB</option>
-                    <option>CSK vs MI</option>
+                    <option value="RCB vs CSK">RCB vs CSK</option>
+                    <option value="MI vs KKR">MI vs KKR</option>
+                    <option value="SRH vs RCB">SRH vs RCB</option>
+                    <option value="CSK vs MI">CSK vs MI</option>
                 </select>
 
                 <label for="stand">Stand Category:</label>
+
                 <select id="stand" name="stand" required>
-                    <option value="">Choose Stand</option>
-                    <option>General</option>
-                    <option>Premium</option>
-                    <option>VIP</option>
+                <option value="">Choose Stand</option>
+                <option value="General" data-price="800">General - ₹800</option>
+                <option value="Premium" data-price="2000">Premium - ₹2000</option>
+                <option value="VIP" data-price="5000">VIP - ₹5000</option>
                 </select>
 
                 <label for="quantity">Number of Tickets:</label>
                 <input type="number" id="quantity"
-                       name="quantity" min="1" max="10" required>
+                       name="quantity" min="1" max="10" value="1" required>
 
                 <label for="name">Full Name:</label>
                 <input type="text" id="name" name="name"
@@ -302,3 +303,69 @@
 
 </body>
 </html>
+<!-- Activity 7: Booking Form -->
+
+<section class="booking-section">
+
+    <h2>Book Your Tickets</h2>
+
+    <form id="bookingForm">
+
+        <!-- Match Selection -->
+        <label for="matchSelect">Select Match:</label>
+
+        <select id="matchSelect" required>
+            <option value="">Choose Match</option>
+            <option value="RCB vs CSK">RCB vs CSK</option>
+            <option value="MI vs KKR">MI vs KKR</option>
+            <option value="RCB vs MI">RCB vs MI</option>
+        </select>
+
+        <!-- Stand Selection -->
+        <label for="standSelect">Select Stand Category:</label>
+
+        <select id="standSelect" required>
+            <option value="">Choose Stand</option>
+            <option value="General" data-price="500">General - ₹500</option>
+            <option value="Premium" data-price="1500">Premium - ₹1500</option>
+            <option value="VIP" data-price="3000">VIP - ₹3000</option>
+        </select>
+
+        <!-- Ticket Quantity -->
+        <label for="ticketQuantity">Ticket Quantity:</label>
+
+        <input
+            type="number"
+            id="ticketQuantity"
+            min="1"
+            max="10"
+            value="1"
+            required
+        >
+
+        <button type="submit">Update Booking</button>
+
+    </form>
+
+    <!-- Booking Summary Card -->
+
+    <div class="summary-card" id="bookingSummary">
+
+        <h2>Booking Summary</h2>
+
+        <p>Match: <span id="summaryMatch">Not selected</span></p>
+
+        <p>Stand: <span id="summaryStand">Not selected</span></p>
+
+        <p>Ticket Price: ₹<span id="summaryPrice">0</span></p>
+
+        <p>Quantity: <span id="summaryQuantity">0</span></p>
+
+        <h3>
+            Total Price:
+            ₹<span id="totalPrice">0</span>
+        </h3>
+
+    </div>
+
+</section>
