@@ -1,0 +1,771 @@
+/* =================================
+   1. CSS VARIABLES
+================================= */
+
+:root {
+    --primary: #071b49;
+    --accent: #ffca28;
+    --background: #f4f6fb;
+    --text: #222222;
+    --white: #ffffff;
+    --border: #dddddd;
+}
+
+
+/* =================================
+   2. GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+section {
+    padding: 60px 5%;
+    scroll-margin-top: 85px;
+}
+
+section h2 {
+    text-align: center;
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   3. NAVIGATION BAR
+================================= */
+
+header {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 18px 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav h2 {
+    color: var(--accent);
+    font-size: 26px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+
+/* =================================
+   4. HERO / BANNER SECTION
+================================= */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #071b49,
+        #174ea6,
+        #0b2d66
+    );
+
+    color: var(--white);
+    text-align: center;
+    padding: 120px 20px 90px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--primary);
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--white);
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   5. ABOUT IPL SECTION
+================================= */
+
+#about {
+    background-color: var(--white);
+}
+
+#about h3 {
+    color: var(--primary);
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.teams,
+.venues {
+    margin: 15px 0 25px 30px;
+}
+
+.teams li,
+.venues li {
+    padding: 5px;
+}
+
+
+/* =================================
+   6. MATCH SCHEDULE TABLE
+================================= */
+
+#matches {
+    background-color: var(--background);
+}
+
+.filter {
+    margin: 20px 0;
+}
+
+select,
+input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    min-width: 750px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+th,
+td {
+    padding: 15px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+tr:nth-child(even) {
+    background-color: #edf2fa;
+}
+
+tbody tr:hover {
+    background-color: #fff4c2;
+}
+
+.book-btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--primary);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.book-btn:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+
+/* =================================
+   7. BOOKING FORM AND SUMMARY
+================================= */
+
+#booking {
+    background-color: #e8eef8;
+}
+
+.booking-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.booking-form,
+.summary {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 280px;
+}
+
+.booking-form h3,
+.summary h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.booking-form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    margin-top: 6px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--primary);
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #174ea6;
+}
+
+.summary {
+    border-top: 5px solid var(--accent);
+}
+
+.summary p {
+    margin: 15px 0;
+}
+
+.summary .total {
+    color: #d97706;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   8. MY BOOKINGS
+================================= */
+
+#mybookings {
+    background-color: var(--white);
+}
+
+#mybookings > p {
+    text-align: center;
+    margin-top: 20px;
+    color: #666666;
+}
+
+
+/* =================================
+   9. GUIDELINES CARDS
+================================= */
+
+#guidelines {
+    background-color: var(--background);
+}
+
+.guidelines {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--accent);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+
+/* =================================
+   10. FOOTER
+================================= */
+
+footer {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+/* =================================
+   11. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .booking-container {
+        flex-direction: column;
+    }
+
+    .booking-form,
+    .summary {
+        width: 100%;
+    }
+
+    section {
+        padding: 45px 4%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+    }
+
+    section h2 {
+        font-size: 24px;
+    }
+}
+/* Activity 3 - Booking Form */
+
+.booking-section {
+    max-width: 650px;
+    margin: 100px auto 40px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.booking-section h1 {
+    text-align: center;
+    color: #0b1f3a;
+}
+
+.booking-section p {
+    text-align: center;
+    color: #555;
+}
+
+.booking-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-section input:not([type="radio"]),
+.booking-section select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.booking-section label {
+    font-weight: bold;
+    color: #0b1f3a;
+}
+
+.booking-section input:focus,
+.booking-section select:focus {
+    outline: 2px solid #f5a623;
+    border-color: #f5a623;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 13px;
+    background-color: #f5a623;
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-buttons button:hover {
+    background-color: #d99012;
+}
+
+@media (max-width: 600px) {
+    .booking-section {
+        margin: 90px 15px 30px;
+        padding: 20px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+}
+/* Toast notification */
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #222;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    padding: 15px;
+    position: fixed;
+    z-index: 1000;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadeIn 0.5s, fadeOut 0.5s 2.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+html {
+    scroll-behavior: smooth;
+}
+
+#booking {
+    scroll-margin-top: 80px;
+}
+.toast-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    z-index: 99999;
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+}
+/* Activity 7 - Booking Form */
+
+.booking-section {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+#bookingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#bookingForm label {
+    font-weight: bold;
+}
+
+#bookingForm select,
+#bookingForm input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#bookingForm button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.summary-card {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #f0f4ff;
+    border: 1px solid #ccc;
+}
+
+.summary-card h2 {
+    text-align: center;
+}
+
+.summary-card h3 {
+    color: green;
+}
+
+/* ACTIVITY 8 - RESPONSIVE DESIGN */
+
+/* Navigation using Flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #071b3a;
+    color: white;
+    padding: 15px 25px;
+    position: relative;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+/* Hamburger button */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Match controls */
+.match-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.match-controls button,
+.match-controls select {
+    padding: 10px 15px;
+    border: 1px solid #071b3a;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Match cards using CSS Grid */
+.match-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.match-card {
+    background: white;
+    color: #071b3a;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.match-card h3 {
+    color: #071b3a;
+}
+
+.book-btn {
+    display: inline-block;
+    background: #071b3a;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+/* List view */
+.match-container.list-view {
+    display: flex;
+    flex-direction: column;
+}
+
+.match-container.list-view .match-card {
+    width: 100%;
+}
+
+/* Guidelines using CSS Grid */
+.guidelines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Tablet layout */
+@media (max-width: 768px) {
+    .match-container {
+        grid-template-columns: 1fr;
+    }
+
+    .guidelines-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+        padding-top: 15px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+    .match-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .guidelines-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-controls {
+        flex-direction: column;
+    }
+
+    .match-controls button,
+    .match-controls select {
+        width: 100%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+}
